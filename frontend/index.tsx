@@ -1,4 +1,4 @@
-import { callable, IconsModule, definePlugin, pluginSelf, DownloadItem, Field, Toggle } from '@steambrew/client';
+import { callable, IconsModule, definePlugin, DownloadItem, Field, Toggle } from 'millennium';
 import { useState, useEffect } from "react";
 
 const setTaskbarProgressPercentage = callable<[{ percent: number }], boolean>('set_progress_percent');
@@ -10,6 +10,8 @@ type PluginConfig = {
 var pluginConfig: PluginConfig = {
     missing_as_completed: false
 };
+
+var current_download_appid: number = 0;
 
 async function onDownloadOverview(event: any) {
 	console.log("[steam-taskbar-progress] onDownloadOverview:", event);
@@ -33,7 +35,7 @@ async function onDownloadOverview(event: any) {
 
 		console.log('[steam-taskbar-progress] Download percentage:', percent);
 		await setTaskbarProgressPercentage({ percent });
-		pluginSelf.current_download_appid = event.update_appid;
+		current_download_appid = event.update_appid;
 		return;
 	}
 
@@ -46,16 +48,16 @@ async function onDownloadItems(isDownloading: boolean, downloadItems: any) {
 	console.log("[steam-taskbar-progress] onDownloadItems isDownloading:", isDownloading);
 	console.log("[steam-taskbar-progress] onDownloadItems downloadItems:", downloadItems);
 
-	const current_app_item = downloadItems.find((el: any) => (el.item_data[0] as DownloadItem).appid === pluginSelf.current_download_appid);
+	const current_app_item = downloadItems.find((el: any) => (el.item_data[0] as DownloadItem).appid === current_download_appid);
 	if (current_app_item) {
 		const current_app = current_app_item.item_data[0] as DownloadItem;
 		if (current_app.completed) {
 			await setTaskbarProgressPercentage({ percent: 100 });
-			pluginSelf.current_download_appid = 0;
+			current_download_appid = 0;
 		}
 	} else if (pluginConfig.missing_as_completed) {
 		await setTaskbarProgressPercentage({ percent: 100 });
-		pluginSelf.current_download_appid = 0;
+		current_download_appid = 0;
 	}
 }
 

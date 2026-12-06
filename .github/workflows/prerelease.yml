@@ -13,25 +13,19 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm install -g pnpm
-      - run: pnpm install
-      - run: pnpm run dev
-      - uses: thedoctor0/zip-release@0.7.6
-        with:
-          type: 'zip'
-          filename: '${{ github.event.repository.name }}.zip'
-          exclusions: '/.git/* /.github/* /node_modules/*'
-      - run: ls -la ${{ github.workspace }}
-      - uses: notiz-dev/github-action-json-property@release
+      - run: npm install -g bun
+      - run: bun install
+      - run: bun run prerelease
+      - uses: cssnr/toml-action@v2
         id: version
         with:
-          path: 'package.json'
-          prop_path: 'version'
+          file: millennium.toml
+          prop_path: $.plugin.version
       - uses: ncipollo/release-action@v1.21.0
         with:
-          artifacts: '${{ github.event.repository.name }}.zip'
+          artifacts: '${{ github.event.repository.name }}.star'
           commit: main
-          name: '${{steps.version.outputs.prop}} dev build'
+          name: '${{steps.version.outputs.value}} dev build'
           prerelease: true
           tag: 'dev-${{ github.sha }}'
           token: ${{ secrets.GITHUB_TOKEN }}

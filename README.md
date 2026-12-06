@@ -17,7 +17,7 @@ A Millennium plugin that displays the Steam download status on the Windows taskb
 
 ## Installation - dev build
 - Download a dev build from GitHub Releases
-- Overwrite the contents of the plugin under the plugins directory (usually `c:\Program Files (x86)\Steam\plugins`)
+- Overwrite the plugin file under the plugins directory (usually `c:\Program Files (x86)\Steam\plugins`)
 - Enable the plugin in the Millennium settings if needed
 - Allow 10 seconds for the plugin to load after each startup
 
@@ -30,3 +30,7 @@ Huge thanks to Shadow for the crash fix!
 </a>
 
 Made with [contrib.rocks](https://contrib.rocks).
+
+## Troubleshooting
+
+If completed downloads are not being detected, try turning on "Treat missing downloads as completed" in the Settings

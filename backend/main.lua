@@ -18,13 +18,30 @@ local on_unload = function() end
 logger:info("[main] Loading taskbar module")
 local ok, taskbar = pcall(require, "taskbar")
 
+---@ffi
+---@param percent number
+---@return boolean
+function set_progress_percent(percent)
+    if not ok then
+        return false
+    else
+        return taskbar.set_progress_percent(percent)
+    end
+end
+
+---@ffi
+---@return string
+function get_plugin_status()
+    if not ok then
+        return "Not ready: " .. tostring(taskbar)
+    else
+        return "Ready"
+    end
+end
+
 if not ok then
     logger:error("[main] Taskbar module failed to load: " .. tostring(taskbar))
-    function set_progress_percent(_) return false end
-    function get_plugin_status() return "Not ready: " .. tostring(taskbar) end
 else
-    function set_progress_percent(percent) return taskbar.set_progress_percent(percent) end
-    function get_plugin_status() return "Ready" end
     on_unload = function()
         logger:info("[main] Unloading")
         taskbar.cleanup()

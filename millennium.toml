@@ -1,0 +1,47 @@
+[plugin]
+id = "steam-taskbar-progress"
+name = "Taskbar Download progress"
+version = "3.0.0"
+author = "luthor112"
+description = "Display the Steam download status on the Windows taskbar"
+
+[assets]
+
+[backend]
+entry = "backend/main.lua"
+sources = ["backend/**/*.lua"]
+
+[frontend]
+entry = "frontend/index.tsx"
+
+[frontend.globals]
+
+[compiler]
+# auto = automatically detect Millennium installation and install plugin
+# any other path = used as the output path for the build
+output_path = "auto"
+
+[dev]
+# Restart the plugin backend on any source change (default: true).
+auto_restart = true
+
+# Reload Steam's UI frontend after a restart, depending on which files changed:
+#   "never"    = never reload the UI (default)
+#   "backend"  = reload when .lua files changed
+#   "frontend" = reload when .ts/.tsx/.js/.jsx/.css files changed
+#   "both"     = reload on any source change
+reload_steamui_when = "both"
+
+[inspect]
+depth = 4
+colors = true
+show_hidden = true
+
+[logger]
+padding = 0
+backend_prefix  = "BCK"
+frontend_prefix = "FRT"
+webview_prefix  = "WEB"
+
+[patches]
+debug = true # | false
