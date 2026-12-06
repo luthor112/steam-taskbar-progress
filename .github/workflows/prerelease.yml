@@ -20,7 +20,7 @@ jobs:
         id: version
         with:
           file: millennium.toml
-          prop_path: $.plugin.version
+          path: $.plugin.version
       - uses: ncipollo/release-action@v1.21.0
         with:
           artifacts: '${{ github.event.repository.name }}.star'
